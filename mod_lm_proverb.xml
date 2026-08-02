@@ -235,6 +235,6 @@
 	</config>
 
 	<updateservers>
-		<server type="extension" name="LM-Proverb updates" priority="1">https://www.lomart.fr/files/lm-proverb/lmproverb_update.xml</server>
+		<server type="extension" name="LM-Proverb updates" priority="1">https://raw.githubusercontent.com/conseilgouz/updates_github/master/lmproverb_update.xml</server>
 	</updateservers>
 </extension>
