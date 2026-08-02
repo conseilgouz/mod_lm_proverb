@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+	<name>MOD_LM_PROVERB</name>
+	<creationDate>2026-07-26</creationDate>
+	<firstDate>2016-11-06</firstDate>
+	<copyright>Copyright (C) LOMART. Tous droits réservés.</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<author>LOMART</author>
+	<authorEmail>lomart@lomart.fr</authorEmail>
+	<authorUrl>https://lomart.fr</authorUrl>
+	<version>6.2.1</version>
+	<description>MOD_LM_PROVERB_DESC</description>
+	<namespace path="src">Lomart\Module\LmProverb</namespace>
+
+	<files>
+		<folder module="mod_lm_proverb">services</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+		<folder>language</folder>
+		<filename>mod_lm_proverb.xml</filename>
+		<filename>index.html</filename>
+		<filename>changelog.txt</filename>
+	</files>
+	<scriptfile>script.php</scriptfile>
+
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="input_mode"
+					type="list"
+					label="MOD_LMP_INPUT_MODE_LABEL"
+					description="MOD_LMP_INPUT_MODE_DESC"
+					default="assisted"
+					>
+					<option value="assisted">MOD_LMP_INPUT_MODE_ASSISTED</option>
+					<option value="legacy">MOD_LMP_INPUT_MODE_LEGACY</option>
+				</field>
+				<field
+					name="assisted_help"
+					type="note"
+					label="MOD_LMP_ASSISTED_HELP_LABEL"
+					description="MOD_LMP_ASSISTED_HELP_DESC"
+					class="alert alert-info"
+					showon="input_mode:assisted"
+				/>
+				<field
+					name="quotes"
+					type="subform"
+					label="MOD_LMP_QUOTES_LABEL"
+					description="MOD_LMP_QUOTES_DESC"
+					multiple="true"
+					min="0"
+					max="500"
+					buttons="add,remove,move"
+					layout="joomla.form.field.subform.repeatable"
+					validate="Subform"
+					showon="input_mode:assisted"
+					>
+					<form>
+						<field
+							name="text"
+							type="textarea"
+							label="MOD_LMP_QUOTE_TEXT_LABEL"
+							description="MOD_LMP_QUOTE_TEXT_DESC"
+							rows="4"
+							filter="string"
+							required="true"
+						/>
+						<field
+							name="author"
+							type="text"
+							label="MOD_LMP_QUOTE_AUTHOR_LABEL"
+							description="MOD_LMP_QUOTE_AUTHOR_DESC"
+							filter="string"
+						/>
+					</form>
+				</field>
+				<field
+					name="quote_italic"
+					type="radio"
+					label="MOD_LMP_QUOTE_ITALIC_LABEL"
+					description="MOD_LMP_QUOTE_ITALIC_DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="1"
+					showon="input_mode:assisted"
+					>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				<field
+					name="quote_bold"
+					type="radio"
+					label="MOD_LMP_QUOTE_BOLD_LABEL"
+					description="MOD_LMP_QUOTE_BOLD_DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+					showon="input_mode:assisted"
+					>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				<field
+					name="author_bold"
+					type="radio"
+					label="MOD_LMP_AUTHOR_BOLD_LABEL"
+					description="MOD_LMP_AUTHOR_BOLD_DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="1"
+					showon="input_mode:assisted"
+					>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				<field
+					name="author_italic"
+					type="radio"
+					label="MOD_LMP_AUTHOR_ITALIC_LABEL"
+					description="MOD_LMP_AUTHOR_ITALIC_DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+					showon="input_mode:assisted"
+					>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				<field
+					name="author_dash"
+					type="radio"
+					label="MOD_LMP_AUTHOR_DASH_LABEL"
+					description="MOD_LMP_AUTHOR_DASH_DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="1"
+					showon="input_mode:assisted"
+					>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				<field
+					name="mode"
+					type="list"
+					label="MOD_LMP_MODE_LABEL"
+					description="MOD_LMP_MODE_DESC"
+					default="0"
+					>
+					<option value="0">MOD_LMP_MODE_RANDOM</option>
+					<option value="3600">MOD_LMP_MODE_HOURLY</option>
+					<option value="86400">MOD_LMP_MODE_DAILY</option>
+					<option value="604800">MOD_LMP_MODE_WEEKLY</option>
+					<option value="monthly">MOD_LMP_MODE_MONTHLY</option>
+				</field>
+				<field
+					name="date_origin"
+					type="calendar"
+					label="MOD_LMP_DATEORIGIN_LABEL"
+					description="MOD_LMP_DATEORIGIN_DESC"
+					default="NOW"
+					format="%d-%m-%Y %H:%M"
+					showtime="true"
+					todaybutton="true"
+				/>
+				<field
+					name="legacy_help"
+					type="note"
+					label="MOD_LMP_LEGACY_HELP_LABEL"
+					description="MOD_LMP_LEGACY_HELP_DESC"
+					class="alert alert-warning"
+					showon="input_mode:legacy"
+				/>
+				<field
+					name="proverb"
+					type="textarea"
+					label="MOD_LMP_PROVERB_LABEL"
+					description="MOD_LMP_PROVERB_DESC"
+					rows="15"
+					filter="raw"
+					showon="input_mode:legacy"
+				/>
+				<field
+					name="prefix"
+					type="textarea"
+					label="MOD_LMP_PREFIX_LABEL"
+					description="MOD_LMP_PREFIX_DESC"
+					filter="raw"
+					showon="input_mode:legacy"
+				/>
+				<field
+					name="suffix"
+					type="textarea"
+					label="MOD_LMP_SUFFIX_LABEL"
+					description="MOD_LMP_SUFFIX_DESC"
+					filter="raw"
+					showon="input_mode:legacy"
+				/>
+				<field
+					name="debug"
+					type="radio"
+					label="MOD_LMP_DEBUG_LABEL"
+					description="MOD_LMP_DEBUG_DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+			<fieldset name="advanced">
+				<field
+					name="prepare_content"
+					type="radio"
+					label="MOD_LMP_PLUGIN_CONTENT_LABEL"
+					description="MOD_LMP_PLUGIN_CONTENT_DESC"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+					>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				<field
+					name="layout"
+					type="modulelayout"
+					label="JFIELD_ALT_LAYOUT_LABEL"
+					description="JFIELD_ALT_MODULE_LAYOUT_DESC"
+				/>
+				<field
+					name="moduleclass_sfx"
+					type="textarea"
+					label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+					description="COM_MODULES_FIELD_MODULECLASS_SFX_DESC"
+					rows="3"
+					filter="raw"
+				/>
+			</fieldset>
+		</fields>
+	</config>
+
+	<updateservers>
+		<server type="extension" name="LM-Proverb updates" priority="1">https://www.lomart.fr/files/lm-proverb/lmproverb_update.xml</server>
+	</updateservers>
+</extension>

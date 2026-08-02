@@ -1,0 +1,35 @@
+v6.2.1 - August 2026
+- Added an independent bold-quotation option that can be combined with italics.
+- Updated the internal instructions and all six administration translations.
+- Add turkish translation in package
+
+v6.2.0 - July 2026
+- Added an independent italic-author option.
+- Added a calendar-month cycle that advances on the first day of each month in the site time zone.
+- Clarified that hourly, daily, weekly and monthly cycles follow the arranged quotation order; only Random selects randomly.
+- Updated the internal instructions and all six administration translations.
+
+v6.1.0 - July 2026
+- Added an assisted input mode with repeatable quotation and author fields.
+- Added automatic italic quotation, bold author and attribution dash options.
+- Added automatic line-break rendering: pressing Enter no longer requires HTML.
+- Added internal instructions and a formatted example in all six languages.
+- Preserved the original HTML list as Legacy HTML mode.
+- Existing installations automatically fall back to legacy content until assisted entries are added.
+- Structured entries are safely escaped on output.
+
+v6.0.1 - July 2026
+- Added Portuguese (Portugal), German and Italian administration translations.
+- Declared and enforced minimum requirements: Joomla 6.0 and PHP 8.4.
+
+v6.0.0 - July 2026
+- Native Joomla 6 module architecture (service provider, namespace and dispatcher).
+- Compatibility target: Joomla 6.1.2 and PHP 8.4.
+- Fixed the misspelled calendar default attribute.
+- Added robust cross-platform phrase parsing and safe empty-list handling.
+- Fixed cyclic selection for dates before the configured origin.
+- Added translatable mode options and Spanish administration strings.
+- Updated the Joomla form controls and HTTPS links.
+
+v5.0 - November 2023
+- Joomla 5 compatibility.
