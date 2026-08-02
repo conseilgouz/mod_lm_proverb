@@ -1,5 +1,6 @@
-v6.2.2 - August 2026
+v6.2.3 - August 2026
 - Moving to github
+- Add version display in module parameters
 
 v6.2.1 - August 2026
 - Added an independent bold-quotation option that can be combined with italics.
